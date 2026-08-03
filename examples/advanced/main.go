@@ -1,10 +1,11 @@
 package main
 
 import (
+	"os"
+
+	"github.com/n0rad/go-erlog/data"
 	"github.com/n0rad/go-erlog/logs"
 	_ "github.com/n0rad/go-erlog/register"
-	"github.com/n0rad/go-erlog/data"
-	"os"
 )
 
 func main() {
@@ -16,15 +17,16 @@ func main() {
 	if err := os.Mkdir(path, 0777); err != nil {
 		logs.WithEF(err, data.WithField("dir", path)).Info("Failed to create config directory")
 
+		// same failure, logged manually via LogEntry through the dedicated logger instead of the default one
 		logger.LogEntry(&logs.Entry{
 			Fields:  data.WithField("dir", path),
-			Level:   logs.INFO,
+			Level:   logs.WARN,
 			Err:     err,
-			Message: "Salut !1",
+			Message: "Failed to create config directory (via dedicated logger)",
 		})
 	}
 
-	logger.Info("Salut !2")
-	logger.Info("Salut !3")
+	logger.Info("Dedicated logger is ready")
+	logger.Info("Dedicated logger example finished")
 
 }

@@ -1,7 +1,9 @@
 package main
 
-import "github.com/n0rad/go-erlog/logs"
-import _ "github.com/n0rad/go-erlog"
+import (
+	"github.com/n0rad/go-erlog/logs"
+	_ "github.com/n0rad/go-erlog/register" // registers the erlog factory (importing the bare github.com/n0rad/go-erlog package alone does NOT register it)
+)
 
 func main() {
 	logs.SetLevel(logs.TRACE)

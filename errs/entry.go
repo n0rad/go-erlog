@@ -3,8 +3,9 @@ package errs
 import (
 	"bytes"
 	"fmt"
-	"github.com/n0rad/go-erlog/data"
 	"runtime"
+
+	"github.com/n0rad/go-erlog/data"
 )
 
 var MaxStackDepth = 50
@@ -54,9 +55,13 @@ func fill(entry *EntryError) *EntryError {
 
 ///////////////////////////////////////////////
 
-func Is(e1 error, e2 error) bool {
+func IsExact(e1 error, e2 error) bool {
 	if e1 == e2 {
 		return true
+	}
+
+	if e1 == nil || e2 == nil {
+		return false
 	}
 
 	ee1, ok1 := e1.(*EntryError)
@@ -67,6 +72,26 @@ func Is(e1 error, e2 error) bool {
 
 	if e1.Error() == e2.Error() {
 		return true
+	}
+
+	return false
+}
+
+func Is(e1 error, e2 error) bool {
+	if IsExact(e1, e2) {
+		return true
+	}
+
+	if e1 == nil {
+		return false
+	}
+
+	if ee1, ok := e1.(*EntryError); ok {
+		for _, err := range ee1.Errs {
+			if Is(err, e2) {
+				return true
+			}
+		}
 	}
 
 	return false
